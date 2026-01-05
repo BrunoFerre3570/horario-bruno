@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horario Semanal Principal - Bruno Ferreira</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0A84FF",
+                        "background-light": "#f2f2f7",
+                        "background-dark": "#000000",
+                        "surface-dark": "#1c1c1e",
+                        "surface-variant": "#2c2c2e",
+                        "secondary-text": "#8e8e93",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem"
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)' },
+                            '100%': { transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.2s ease-out forwards',
+                        slideUp: 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .grid-card {
+            background: #1c1c1e;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }.modal-toggle:checked ~ .modal-overlay {
+            display: block;
+        }
+        .modal-toggle:checked ~ .modal-content {
+            display: flex;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black font-display text-white overflow-x-hidden antialiased pb-10">
+<div class="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center px-4 justify-between h-14">
+<button class="text-white flex size-10 items-center justify-center rounded-full active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span>
+</button>
+<h2 class="text-white text-[17px] font-bold">Horario Semanal</h2>
+<button class="flex size-10 items-center justify-center rounded-full text-primary active:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[24px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="px-5 pt-6 pb-6">
+<div class="flex items-center gap-4">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-14 ring-2 ring-white/10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbs9nU5SgwxPE8DLYJQr1leh-gn6fO7A590fuQHNGJRwJFL7yjyN1t8f8SF_WlYr3ZcWZ4WEu8uEv3xlccq_yFO7rBKPvWKndzJmKOJcPBLz4wgElCwR-g0kofZBVDPnRzDFrYevi8KBNEQjvBGEo4YiJ0q9OmJ0VgLGpo1vlm-07LHXR7HnnNiExuMaA_Oykr8PSoEXms-rx3DuraXt-J688z9gRNrRe5Tlztd-rHPX5bJcT4Q6qF4m3sry1OoYP0y8v3lO7MQ81Z");'></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-xl font-bold leading-tight">Bruno Ferreira</h1>
+<p class="text-secondary-text text-xs font-medium mt-0.5">Ingeniería Comercial • C.I. 29678832</p>
+</div>
+</div>
+</div>
+<div class="px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="grid grid-cols-2 gap-3">
+<div class="grid-card p-3 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-white uppercase tracking-wide">Lunes</span>
+<span class="text-[10px] text-secondary-text bg-white/5 px-1.5 py-0.5 rounded">2 clases</span>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-blue-500 cursor-pointer block" for="modal-etica-mon">
+<div class="text-[10px] text-blue-400 font-bold mb-0.5">08:45 - 10:15</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Ética Empresarial</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                        A1-306
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-etica-mon" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-etica-mon"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Ética Empresarial</h3>
+<p class="text-blue-400 text-sm font-medium mt-0.5">Lunes • 08:45 - 10:15</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-etica-mon">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Carmen Ortiz</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> A1-306</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 1</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-purple-500 cursor-pointer block" for="modal-econ-mon">
+<div class="text-[10px] text-purple-400 font-bold mb-0.5">10:30 - 12:00</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Econ. Internacional II</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                        B2-104
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-econ-mon" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-econ-mon"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Econ. Internacional II</h3>
+<p class="text-purple-400 text-sm font-medium mt-0.5">Lunes • 10:30 - 12:00</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-econ-mon">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Ricardo Mendez</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> B2-104</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid-card p-3 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-white uppercase tracking-wide">Martes</span>
+<span class="text-[10px] text-secondary-text bg-white/5 px-1.5 py-0.5 rounded">1 clase</span>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-rose-500 cursor-pointer block" for="modal-boot-tue">
+<div class="text-[10px] text-rose-400 font-bold mb-0.5">07:00 - 09:15</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Bootcamp Analítica</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">terminal</span>
+                        Lab 2
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-boot-tue" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-boot-tue"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Bootcamp Analítica</h3>
+<p class="text-rose-400 text-sm font-medium mt-0.5">Martes • 07:00 - 09:15</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-boot-tue">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Sofía Valladares</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">terminal</span> Lab 2</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 5</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="grid-card p-3 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-white uppercase tracking-wide">Miér</span>
+<span class="text-[10px] text-secondary-text bg-white/5 px-1.5 py-0.5 rounded">2 clases</span>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-blue-500 cursor-pointer block" for="modal-etica-wed">
+<div class="text-[10px] text-blue-400 font-bold mb-0.5">08:45 - 10:15</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Ética Empresarial</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                        A1-306
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-etica-wed" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-etica-wed"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Ética Empresarial</h3>
+<p class="text-blue-400 text-sm font-medium mt-0.5">Miércoles • 08:45 - 10:15</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-etica-wed">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Carmen Ortiz</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> A1-306</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 1</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-purple-500 cursor-pointer block" for="modal-econ-wed">
+<div class="text-[10px] text-purple-400 font-bold mb-0.5">10:30 - 12:00</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Econ. Internacional II</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                        B2-104
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-econ-wed" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-econ-wed"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Econ. Internacional II</h3>
+<p class="text-purple-400 text-sm font-medium mt-0.5">Miércoles • 10:30 - 12:00</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-econ-wed">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Ricardo Mendez</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> B2-104</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid-card p-3 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-white uppercase tracking-wide">Jueves</span>
+<span class="text-[10px] text-secondary-text bg-white/5 px-1.5 py-0.5 rounded">1 clase</span>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-rose-500 cursor-pointer block" for="modal-boot-thu">
+<div class="text-[10px] text-rose-400 font-bold mb-0.5">07:00 - 09:15</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Bootcamp Analítica</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">terminal</span>
+                        Lab 2
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-boot-thu" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-boot-thu"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Bootcamp Analítica</h3>
+<p class="text-rose-400 text-sm font-medium mt-0.5">Jueves • 07:00 - 09:15</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-boot-thu">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Sofía Valladares</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">terminal</span> Lab 2</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 5</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 col-span-1 md:col-span-2">
+<div class="grid-card p-3 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-white uppercase tracking-wide">Viernes</span>
+<span class="text-[10px] text-secondary-text bg-white/5 px-1.5 py-0.5 rounded">1 clase</span>
+</div>
+<label class="w-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-95 transition-all rounded-xl p-2.5 text-left border-l-[3px] border-orange-500 cursor-pointer block" for="modal-energ-fri">
+<div class="text-[10px] text-orange-400 font-bold mb-0.5">14:00 - 16:00</div>
+<div class="text-[13px] font-semibold leading-tight text-white mb-1 truncate">Econ. Energética</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary-text">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                        C3-201
+                    </div>
+</label>
+<input class="modal-toggle hidden" id="modal-energ-fri" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-energ-fri"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Econ. Energética</h3>
+<p class="text-orange-400 text-sm font-medium mt-0.5">Viernes • 14:00 - 16:00</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-energ-fri">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Humberto Diaz</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Aula</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> C3-201</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Sección</div>
+<div class="text-white text-sm font-semibold">Sec. 1</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid-card p-3 flex flex-col gap-2 bg-[#1c1c1e] border border-indigo-500/30 relative overflow-hidden">
+<div class="absolute -top-6 -right-6 size-20 bg-indigo-500/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-1 relative z-10">
+<span class="text-sm font-bold text-indigo-400 uppercase tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+                        Virtual
+                    </span>
+</div>
+<div class="flex flex-col gap-2 relative z-10">
+<label class="w-full bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-95 transition-all rounded-xl p-2.5 text-left border border-indigo-500/20 cursor-pointer block" for="modal-virtual-1">
+<div class="text-[13px] font-semibold leading-tight text-white mb-0.5 truncate">Servicio Comunitario</div>
+<div class="text-[10px] text-indigo-300">Plataforma Virtual</div>
+</label>
+<input class="modal-toggle hidden" id="modal-virtual-1" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-virtual-1"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Servicio Comunitario</h3>
+<p class="text-indigo-400 text-sm font-medium mt-0.5">Asignatura Virtual</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-virtual-1">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Profesor</div>
+<div class="text-white text-sm font-semibold">Elena Torres</div>
+</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Modalidad</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">laptop_mac</span> 100% Online</div>
+</div>
+</div>
+</div>
+</div>
+<label class="w-full bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-95 transition-all rounded-xl p-2.5 text-left border border-indigo-500/20 cursor-pointer block" for="modal-virtual-2">
+<div class="text-[13px] font-semibold leading-tight text-white mb-0.5 truncate">Defensa de T.G.</div>
+<div class="text-[10px] text-indigo-300">Zoom - Enlace pendiente</div>
+</label>
+<input class="modal-toggle hidden" id="modal-virtual-2" type="checkbox"/>
+<label class="modal-overlay hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fadeIn" for="modal-virtual-2"></label>
+<div class="modal-content hidden fixed inset-0 z-50 items-end md:items-center justify-center pointer-events-none">
+<div class="w-full md:w-[400px] bg-[#1c1c1e] rounded-t-3xl md:rounded-3xl p-6 shadow-2xl border-t border-white/10 pointer-events-auto animate-slideUp pb-12 md:pb-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-white">Defensa de T.G.</h3>
+<p class="text-indigo-400 text-sm font-medium mt-0.5">Evento Virtual</p>
+</div>
+<label class="size-8 flex items-center justify-center rounded-full bg-surface-variant text-secondary-text hover:text-white cursor-pointer" for="modal-virtual-2">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-variant rounded-xl">
+<div class="size-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider">Jurado</div>
+<div class="text-white text-sm font-semibold">Alberto Ruiz</div>
+</div>
+</div>
+<div class="p-3 bg-surface-variant rounded-xl">
+<div class="text-[10px] text-secondary-text uppercase font-bold tracking-wider mb-0.5">Enlace</div>
+<div class="text-white text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">link</span> Pendiente de envío</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>
